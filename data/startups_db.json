@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "VentureScout 2026",
-    "subtitle": "High-signal database of 2025–2026 funded & emerging startups scored across 12 parameters.",
+    "subtitle": "High-signal database of 2025–2026 funded & emerging startups scored across 13 parameters.",
     "updated_at": "2026-12-20",
     "total_companies": 72,
-    "total_parameters": 12,
+    "total_parameters": 13,
     "note": "Includes real 2025–2026 funded deep tech, pre-funded/YC emerging standouts, and crowded AI+CRM benchmarks so you can see the scoring rubric separate signal from noise."
   },
   "parameters": [
@@ -103,6 +103,14 @@
       "description": "High score = real science/atoms/infra. Low score = buzzword AI wrapper.",
       "color": "#06b6d4",
       "default_checked": true
+    },
+    {
+      "key": "blr_swe_accessible",
+      "label": "BLR SWE Accessible",
+      "short": "BLR-SWE",
+      "description": "Low regulatory barrier & buildable by a Bengaluru software engineer (software-heavy, learnable cross-domain, no lab/fab/nuclear/ITAR required).",
+      "color": "#a855f7",
+      "default_checked": false
     }
   ],
   "companies": [
@@ -141,7 +149,8 @@
         "scalability": 8.5,
         "capital_efficiency": 5.5,
         "gtm_advantage": 7.2,
-        "anti_hype": 9.4
+        "anti_hype": 9.4,
+        "blr_swe_accessible": 1.2
       },
       "tags": [
         "YC 2026",
@@ -151,7 +160,7 @@
         "Hard Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.82
+      "avg_all": 8.23
     },
     {
       "id": "antares-industries",
@@ -188,7 +197,8 @@
         "scalability": 8.0,
         "capital_efficiency": 5.2,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 1.3
       },
       "tags": [
         "Nuclear",
@@ -198,7 +208,7 @@
         "Series D"
       ],
       "is_benchmark": false,
-      "avg_all": 8.74
+      "avg_all": 8.17
     },
     {
       "id": "commonwealth-fusion",
@@ -238,7 +248,8 @@
         "scalability": 9.2,
         "capital_efficiency": 4.0,
         "gtm_advantage": 7.8,
-        "anti_hype": 9.8
+        "anti_hype": 9.8,
+        "blr_swe_accessible": 1.5
       },
       "tags": [
         "Fusion",
@@ -247,7 +258,7 @@
         "Baseload"
       ],
       "is_benchmark": false,
-      "avg_all": 8.88
+      "avg_all": 8.32
     },
     {
       "id": "helion-energy",
@@ -287,7 +298,8 @@
         "scalability": 9.0,
         "capital_efficiency": 4.2,
         "gtm_advantage": 8.2,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 1.6
       },
       "tags": [
         "Fusion",
@@ -295,7 +307,7 @@
         "Direct Power"
       ],
       "is_benchmark": false,
-      "avg_all": 8.81
+      "avg_all": 8.25
     },
     {
       "id": "fervo-energy",
@@ -335,7 +347,8 @@
         "scalability": 8.9,
         "capital_efficiency": 6.2,
         "gtm_advantage": 9.4,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 3.4
       },
       "tags": [
         "Geothermal",
@@ -344,7 +357,7 @@
         "AI Data Centers"
       ],
       "is_benchmark": false,
-      "avg_all": 8.87
+      "avg_all": 8.45
     },
     {
       "id": "form-energy",
@@ -384,7 +397,8 @@
         "scalability": 8.8,
         "capital_efficiency": 5.8,
         "gtm_advantage": 8.9,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 2.4
       },
       "tags": [
         "Batteries",
@@ -393,7 +407,7 @@
         "Climate"
       ],
       "is_benchmark": false,
-      "avg_all": 8.7
+      "avg_all": 8.22
     },
     {
       "id": "emerald-ai",
@@ -432,7 +446,8 @@
         "scalability": 9.4,
         "capital_efficiency": 7.6,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.2
+        "anti_hype": 9.2,
+        "blr_swe_accessible": 8.6
       },
       "tags": [
         "Series A",
@@ -441,7 +456,7 @@
         "Unicorn"
       ],
       "is_benchmark": false,
-      "avg_all": 8.88
+      "avg_all": 8.85
     },
     {
       "id": "base-power",
@@ -480,7 +495,8 @@
         "scalability": 8.5,
         "capital_efficiency": 5.9,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 4.2
       },
       "tags": [
         "Energy",
@@ -489,7 +505,7 @@
         "Batteries"
       ],
       "is_benchmark": false,
-      "avg_all": 8.31
+      "avg_all": 7.99
     },
     {
       "id": "powermatrix",
@@ -526,7 +542,8 @@
         "scalability": 8.6,
         "capital_efficiency": 8.2,
         "gtm_advantage": 7.4,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 3.5
       },
       "tags": [
         "YC S25",
@@ -535,7 +552,7 @@
         "Power Electronics"
       ],
       "is_benchmark": false,
-      "avg_all": 8.43
+      "avg_all": 8.05
     },
     {
       "id": "oratomic",
@@ -574,7 +591,8 @@
         "scalability": 8.4,
         "capital_efficiency": 4.8,
         "gtm_advantage": 7.5,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 1.8
       },
       "tags": [
         "Quantum",
@@ -583,7 +601,7 @@
         "Deep Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.62
+      "avg_all": 8.1
     },
     {
       "id": "nord-quantique",
@@ -620,7 +638,8 @@
         "scalability": 8.2,
         "capital_efficiency": 6.4,
         "gtm_advantage": 7.0,
-        "anti_hype": 9.8
+        "anti_hype": 9.8,
+        "blr_swe_accessible": 1.9
       },
       "tags": [
         "Quantum",
@@ -629,7 +648,7 @@
         "Bosonic"
       ],
       "is_benchmark": false,
-      "avg_all": 8.66
+      "avg_all": 8.14
     },
     {
       "id": "psiquantum",
@@ -669,7 +688,8 @@
         "scalability": 8.8,
         "capital_efficiency": 4.1,
         "gtm_advantage": 7.9,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 1.6
       },
       "tags": [
         "Quantum",
@@ -678,7 +698,7 @@
         "Deep Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.62
+      "avg_all": 8.08
     },
     {
       "id": "infleqtion",
@@ -717,7 +737,8 @@
         "scalability": 8.2,
         "capital_efficiency": 6.0,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 2.8
       },
       "tags": [
         "Quantum",
@@ -726,7 +747,7 @@
         "GPS-Free"
       ],
       "is_benchmark": false,
-      "avg_all": 8.72
+      "avg_all": 8.26
     },
     {
       "id": "etched",
@@ -765,7 +786,8 @@
         "scalability": 9.5,
         "capital_efficiency": 6.8,
         "gtm_advantage": 8.9,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 2.3
       },
       "tags": [
         "AI Chips",
@@ -774,7 +796,7 @@
         "Inference"
       ],
       "is_benchmark": false,
-      "avg_all": 8.86
+      "avg_all": 8.35
     },
     {
       "id": "lightmatter",
@@ -814,7 +836,8 @@
         "scalability": 9.2,
         "capital_efficiency": 5.2,
         "gtm_advantage": 8.6,
-        "anti_hype": 9.8
+        "anti_hype": 9.8,
+        "blr_swe_accessible": 2.2
       },
       "tags": [
         "Photonics",
@@ -823,7 +846,7 @@
         "Hard Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.93
+      "avg_all": 8.42
     },
     {
       "id": "ayar-labs",
@@ -863,7 +886,8 @@
         "scalability": 9.3,
         "capital_efficiency": 5.8,
         "gtm_advantage": 9.2,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.5
       },
       "tags": [
         "Photonics",
@@ -872,7 +896,7 @@
         "Semiconductors"
       ],
       "is_benchmark": false,
-      "avg_all": 8.88
+      "avg_all": 8.39
     },
     {
       "id": "tenstorrent",
@@ -912,7 +936,8 @@
         "scalability": 9.4,
         "capital_efficiency": 5.0,
         "gtm_advantage": 8.9,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 3.6
       },
       "tags": [
         "RISC-V",
@@ -921,7 +946,7 @@
         "Canada"
       ],
       "is_benchmark": false,
-      "avg_all": 8.66
+      "avg_all": 8.27
     },
     {
       "id": "nuvacore",
@@ -959,7 +984,8 @@
         "scalability": 9.2,
         "capital_efficiency": 6.1,
         "gtm_advantage": 8.3,
-        "anti_hype": 9.2
+        "anti_hype": 9.2,
+        "blr_swe_accessible": 2.6
       },
       "tags": [
         "Series A",
@@ -968,7 +994,7 @@
         "Semiconductors"
       ],
       "is_benchmark": false,
-      "avg_all": 8.6
+      "avg_all": 8.14
     },
     {
       "id": "d-matrix",
@@ -1007,7 +1033,8 @@
         "scalability": 9.1,
         "capital_efficiency": 6.0,
         "gtm_advantage": 8.5,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 3.0
       },
       "tags": [
         "In-Memory",
@@ -1016,7 +1043,7 @@
         "M12"
       ],
       "is_benchmark": false,
-      "avg_all": 8.77
+      "avg_all": 8.32
     },
     {
       "id": "sigmanticai",
@@ -1053,7 +1080,8 @@
         "scalability": 9.5,
         "capital_efficiency": 9.1,
         "gtm_advantage": 7.9,
-        "anti_hype": 9.2
+        "anti_hype": 9.2,
+        "blr_swe_accessible": 9.1
       },
       "tags": [
         "YC 2026",
@@ -1062,7 +1090,7 @@
         "DevTools"
       ],
       "is_benchmark": false,
-      "avg_all": 8.97
+      "avg_all": 8.98
     },
     {
       "id": "mindgrove",
@@ -1101,7 +1129,8 @@
         "scalability": 8.7,
         "capital_efficiency": 8.4,
         "gtm_advantage": 8.2,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 3.8
       },
       "tags": [
         "India",
@@ -1110,7 +1139,7 @@
         "Sovereign Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.77
+      "avg_all": 8.38
     },
     {
       "id": "ami-labs",
@@ -1149,7 +1178,8 @@
         "scalability": 9.6,
         "capital_efficiency": 3.8,
         "gtm_advantage": 7.6,
-        "anti_hype": 9.1
+        "anti_hype": 9.1,
+        "blr_swe_accessible": 6.4
       },
       "tags": [
         "World Models",
@@ -1158,7 +1188,7 @@
         "Yann LeCun"
       ],
       "is_benchmark": false,
-      "avg_all": 8.81
+      "avg_all": 8.62
     },
     {
       "id": "ineffable-intelligence",
@@ -1195,7 +1225,8 @@
         "scalability": 9.5,
         "capital_efficiency": 3.9,
         "gtm_advantage": 7.0,
-        "anti_hype": 9.0
+        "anti_hype": 9.0,
+        "blr_swe_accessible": 6.2
       },
       "tags": [
         "UK",
@@ -1204,7 +1235,7 @@
         "Frontier AI"
       ],
       "is_benchmark": false,
-      "avg_all": 8.67
+      "avg_all": 8.48
     },
     {
       "id": "physical-intelligence",
@@ -1244,7 +1275,8 @@
         "scalability": 9.7,
         "capital_efficiency": 4.5,
         "gtm_advantage": 8.5,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 5.5
       },
       "tags": [
         "Physical AI",
@@ -1253,7 +1285,7 @@
         "Foundation Model"
       ],
       "is_benchmark": false,
-      "avg_all": 8.88
+      "avg_all": 8.62
     },
     {
       "id": "sarvam-ai",
@@ -1293,7 +1325,8 @@
         "scalability": 9.4,
         "capital_efficiency": 6.8,
         "gtm_advantage": 9.1,
-        "anti_hype": 8.8
+        "anti_hype": 8.8,
+        "blr_swe_accessible": 8.8
       },
       "tags": [
         "India",
@@ -1302,7 +1335,7 @@
         "Sovereign AI"
       ],
       "is_benchmark": false,
-      "avg_all": 8.74
+      "avg_all": 8.75
     },
     {
       "id": "neysa",
@@ -1341,7 +1374,8 @@
         "scalability": 8.9,
         "capital_efficiency": 5.4,
         "gtm_advantage": 8.7,
-        "anti_hype": 8.9
+        "anti_hype": 8.9,
+        "blr_swe_accessible": 7.6
       },
       "tags": [
         "India",
@@ -1350,7 +1384,7 @@
         "Infra"
       ],
       "is_benchmark": false,
-      "avg_all": 8.28
+      "avg_all": 8.22
     },
     {
       "id": "walden-robotics",
@@ -1387,7 +1421,8 @@
         "scalability": 8.8,
         "capital_efficiency": 5.4,
         "gtm_advantage": 8.1,
-        "anti_hype": 9.4
+        "anti_hype": 9.4,
+        "blr_swe_accessible": 3.6
       },
       "tags": [
         "Robotics",
@@ -1396,7 +1431,7 @@
         "Physical AI"
       ],
       "is_benchmark": false,
-      "avg_all": 8.53
+      "avg_all": 8.15
     },
     {
       "id": "spita-labs",
@@ -1433,7 +1468,8 @@
         "scalability": 9.0,
         "capital_efficiency": 8.8,
         "gtm_advantage": 7.5,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 4.8
       },
       "tags": [
         "YC 2026",
@@ -1442,7 +1478,7 @@
         "PCBs"
       ],
       "is_benchmark": false,
-      "avg_all": 8.97
+      "avg_all": 8.65
     },
     {
       "id": "dualizer",
@@ -1479,7 +1515,8 @@
         "scalability": 9.3,
         "capital_efficiency": 8.7,
         "gtm_advantage": 7.9,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 8.7
       },
       "tags": [
         "YC 2026",
@@ -1488,7 +1525,7 @@
         "Deep Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.94
+      "avg_all": 8.92
     },
     {
       "id": "rangeview",
@@ -1525,7 +1562,8 @@
         "scalability": 8.4,
         "capital_efficiency": 6.2,
         "gtm_advantage": 8.9,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.9
       },
       "tags": [
         "Series A",
@@ -1534,7 +1572,7 @@
         "Reshoring"
       ],
       "is_benchmark": false,
-      "avg_all": 8.83
+      "avg_all": 8.37
     },
     {
       "id": "phase-robotics",
@@ -1571,7 +1609,8 @@
         "scalability": 8.9,
         "capital_efficiency": 8.5,
         "gtm_advantage": 8.0,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.6
       },
       "tags": [
         "YC 2026",
@@ -1580,7 +1619,7 @@
         "Hardware"
       ],
       "is_benchmark": false,
-      "avg_all": 8.9
+      "avg_all": 8.42
     },
     {
       "id": "auterion",
@@ -1619,7 +1658,8 @@
         "scalability": 9.2,
         "capital_efficiency": 6.8,
         "gtm_advantage": 8.9,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 7.4
       },
       "tags": [
         "Drones",
@@ -1628,7 +1668,7 @@
         "Autonomy OS"
       ],
       "is_benchmark": false,
-      "avg_all": 8.66
+      "avg_all": 8.56
     },
     {
       "id": "boost-robotics",
@@ -1665,7 +1705,8 @@
         "scalability": 8.6,
         "capital_efficiency": 8.4,
         "gtm_advantage": 7.8,
-        "anti_hype": 9.4
+        "anti_hype": 9.4,
+        "blr_swe_accessible": 4.8
       },
       "tags": [
         "YC S25",
@@ -1674,7 +1715,7 @@
         "Boston"
       ],
       "is_benchmark": false,
-      "avg_all": 8.67
+      "avg_all": 8.37
     },
     {
       "id": "carbon-robotics",
@@ -1713,7 +1754,8 @@
         "scalability": 8.5,
         "capital_efficiency": 6.7,
         "gtm_advantage": 9.0,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 4.1
       },
       "tags": [
         "AgriTech",
@@ -1722,7 +1764,7 @@
         "No Herbicides"
       ],
       "is_benchmark": false,
-      "avg_all": 8.79
+      "avg_all": 8.43
     },
     {
       "id": "addverb",
@@ -1760,7 +1802,8 @@
         "scalability": 8.7,
         "capital_efficiency": 6.9,
         "gtm_advantage": 9.0,
-        "anti_hype": 9.4
+        "anti_hype": 9.4,
+        "blr_swe_accessible": 5.2
       },
       "tags": [
         "India",
@@ -1769,7 +1812,7 @@
         "Global"
       ],
       "is_benchmark": false,
-      "avg_all": 8.36
+      "avg_all": 8.12
     },
     {
       "id": "ethos-space",
@@ -1806,7 +1849,8 @@
         "scalability": 7.8,
         "capital_efficiency": 6.0,
         "gtm_advantage": 6.2,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 1.1
       },
       "tags": [
         "Moon",
@@ -1815,7 +1859,7 @@
         "Hard Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.69
+      "avg_all": 8.11
     },
     {
       "id": "shield-ai",
@@ -1855,7 +1899,8 @@
         "scalability": 9.2,
         "capital_efficiency": 5.2,
         "gtm_advantage": 9.6,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.9
       },
       "tags": [
         "Defense",
@@ -1864,7 +1909,7 @@
         "AI Pilot"
       ],
       "is_benchmark": false,
-      "avg_all": 8.92
+      "avg_all": 8.45
     },
     {
       "id": "amca",
@@ -1902,7 +1947,8 @@
         "scalability": 8.6,
         "capital_efficiency": 5.8,
         "gtm_advantage": 9.2,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 2.5
       },
       "tags": [
         "Defense",
@@ -1911,7 +1957,7 @@
         "Manufacturing"
       ],
       "is_benchmark": false,
-      "avg_all": 8.77
+      "avg_all": 8.28
     },
     {
       "id": "zipline",
@@ -1951,7 +1997,8 @@
         "scalability": 9.2,
         "capital_efficiency": 5.4,
         "gtm_advantage": 9.3,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 3.1
       },
       "tags": [
         "Drones",
@@ -1960,7 +2007,7 @@
         "Global"
       ],
       "is_benchmark": false,
-      "avg_all": 8.68
+      "avg_all": 8.25
     },
     {
       "id": "perseus-defense",
@@ -1997,7 +2044,8 @@
         "scalability": 8.7,
         "capital_efficiency": 8.6,
         "gtm_advantage": 8.3,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 1.4
       },
       "tags": [
         "YC S25",
@@ -2006,7 +2054,7 @@
         "Drones"
       ],
       "is_benchmark": false,
-      "avg_all": 8.94
+      "avg_all": 8.36
     },
     {
       "id": "wardstone",
@@ -2043,7 +2091,8 @@
         "scalability": 8.6,
         "capital_efficiency": 8.4,
         "gtm_advantage": 8.2,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 1.5
       },
       "tags": [
         "YC 2026",
@@ -2052,7 +2101,7 @@
         "Hardware"
       ],
       "is_benchmark": false,
-      "avg_all": 8.9
+      "avg_all": 8.33
     },
     {
       "id": "pixxel",
@@ -2092,7 +2141,8 @@
         "scalability": 9.0,
         "capital_efficiency": 6.9,
         "gtm_advantage": 8.6,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 5.4
       },
       "tags": [
         "India",
@@ -2101,7 +2151,7 @@
         "Hyperspectral"
       ],
       "is_benchmark": false,
-      "avg_all": 8.85
+      "avg_all": 8.58
     },
     {
       "id": "skyroot-aerospace",
@@ -2141,7 +2191,8 @@
         "scalability": 8.4,
         "capital_efficiency": 6.7,
         "gtm_advantage": 8.6,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 1.8
       },
       "tags": [
         "India",
@@ -2150,7 +2201,7 @@
         "Rockets"
       ],
       "is_benchmark": false,
-      "avg_all": 8.7
+      "avg_all": 8.17
     },
     {
       "id": "digantara",
@@ -2189,7 +2240,8 @@
         "scalability": 9.1,
         "capital_efficiency": 8.0,
         "gtm_advantage": 8.4,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 6.8
       },
       "tags": [
         "India",
@@ -2198,7 +2250,7 @@
         "Orbital Safety"
       ],
       "is_benchmark": false,
-      "avg_all": 8.96
+      "avg_all": 8.79
     },
     {
       "id": "k2-space",
@@ -2237,7 +2289,8 @@
         "scalability": 8.8,
         "capital_efficiency": 6.8,
         "gtm_advantage": 8.3,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.0
       },
       "tags": [
         "Space",
@@ -2246,7 +2299,7 @@
         "Hard Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.88
+      "avg_all": 8.35
     },
     {
       "id": "isomorphic-labs",
@@ -2285,7 +2338,8 @@
         "scalability": 9.5,
         "capital_efficiency": 4.0,
         "gtm_advantage": 9.2,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 3.8
       },
       "tags": [
         "UK",
@@ -2294,7 +2348,7 @@
         "Mega Round"
       ],
       "is_benchmark": false,
-      "avg_all": 8.93
+      "avg_all": 8.54
     },
     {
       "id": "earendil-labs",
@@ -2332,7 +2386,8 @@
         "scalability": 9.0,
         "capital_efficiency": 5.1,
         "gtm_advantage": 9.4,
-        "anti_hype": 9.4
+        "anti_hype": 9.4,
+        "blr_swe_accessible": 2.8
       },
       "tags": [
         "Biotech",
@@ -2341,7 +2396,7 @@
         "AI Bio"
       ],
       "is_benchmark": false,
-      "avg_all": 8.75
+      "avg_all": 8.29
     },
     {
       "id": "newlimit",
@@ -2381,7 +2436,8 @@
         "scalability": 9.3,
         "capital_efficiency": 4.9,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 2.4
       },
       "tags": [
         "Longevity",
@@ -2390,7 +2446,7 @@
         "Cellular"
       ],
       "is_benchmark": false,
-      "avg_all": 8.98
+      "avg_all": 8.48
     },
     {
       "id": "chai-discovery",
@@ -2431,7 +2487,8 @@
         "scalability": 9.4,
         "capital_efficiency": 6.2,
         "gtm_advantage": 9.6,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 4.5
       },
       "tags": [
         "Biotech",
@@ -2440,7 +2497,7 @@
         "AI Bio"
       ],
       "is_benchmark": false,
-      "avg_all": 8.93
+      "avg_all": 8.59
     },
     {
       "id": "sculpta",
@@ -2477,7 +2534,8 @@
         "scalability": 8.9,
         "capital_efficiency": 8.7,
         "gtm_advantage": 7.7,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.5
       },
       "tags": [
         "YC 2026",
@@ -2486,7 +2544,7 @@
         "Wet Lab"
       ],
       "is_benchmark": false,
-      "avg_all": 9.0
+      "avg_all": 8.5
     },
     {
       "id": "tarebio",
@@ -2523,7 +2581,8 @@
         "scalability": 8.7,
         "capital_efficiency": 8.4,
         "gtm_advantage": 7.2,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 2.6
       },
       "tags": [
         "YC 2026",
@@ -2532,7 +2591,7 @@
         "Immunology"
       ],
       "is_benchmark": false,
-      "avg_all": 8.78
+      "avg_all": 8.3
     },
     {
       "id": "diagonal-therapeutics",
@@ -2571,7 +2630,8 @@
         "scalability": 8.5,
         "capital_efficiency": 6.2,
         "gtm_advantage": 8.0,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.2
       },
       "tags": [
         "Biotech",
@@ -2580,7 +2640,7 @@
         "Rare Disease"
       ],
       "is_benchmark": false,
-      "avg_all": 8.68
+      "avg_all": 8.18
     },
     {
       "id": "cuspai",
@@ -2619,7 +2679,8 @@
         "scalability": 9.4,
         "capital_efficiency": 6.8,
         "gtm_advantage": 8.6,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 5.8
       },
       "tags": [
         "UK",
@@ -2628,7 +2689,7 @@
         "Series B"
       ],
       "is_benchmark": false,
-      "avg_all": 9.03
+      "avg_all": 8.78
     },
     {
       "id": "lila-sciences",
@@ -2666,7 +2727,8 @@
         "scalability": 9.1,
         "capital_efficiency": 4.9,
         "gtm_advantage": 8.1,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 3.1
       },
       "tags": [
         "Autonomous Labs",
@@ -2675,7 +2737,7 @@
         "Deep Tech"
       ],
       "is_benchmark": false,
-      "avg_all": 8.85
+      "avg_all": 8.41
     },
     {
       "id": "group14",
@@ -2715,7 +2777,8 @@
         "scalability": 8.9,
         "capital_efficiency": 5.2,
         "gtm_advantage": 9.1,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 1.9
       },
       "tags": [
         "Batteries",
@@ -2724,7 +2787,7 @@
         "Silicon Anode"
       ],
       "is_benchmark": false,
-      "avg_all": 8.57
+      "avg_all": 8.05
     },
     {
       "id": "cylib",
@@ -2763,7 +2826,8 @@
         "scalability": 8.4,
         "capital_efficiency": 6.4,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 2.3
       },
       "tags": [
         "Germany",
@@ -2772,7 +2836,7 @@
         "Climate"
       ],
       "is_benchmark": false,
-      "avg_all": 8.55
+      "avg_all": 8.07
     },
     {
       "id": "stegra",
@@ -2812,7 +2876,8 @@
         "scalability": 8.2,
         "capital_efficiency": 3.6,
         "gtm_advantage": 9.1,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 1.7
       },
       "tags": [
         "Sweden",
@@ -2821,7 +2886,7 @@
         "Industrial"
       ],
       "is_benchmark": false,
-      "avg_all": 8.42
+      "avg_all": 7.91
     },
     {
       "id": "deltaspark",
@@ -2858,7 +2923,8 @@
         "scalability": 8.4,
         "capital_efficiency": 7.6,
         "gtm_advantage": 7.4,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 2.6
       },
       "tags": [
         "Switzerland",
@@ -2867,7 +2933,7 @@
         "Climate"
       ],
       "is_benchmark": false,
-      "avg_all": 8.56
+      "avg_all": 8.1
     },
     {
       "id": "heirloom",
@@ -2907,7 +2973,8 @@
         "scalability": 8.5,
         "capital_efficiency": 5.7,
         "gtm_advantage": 8.5,
-        "anti_hype": 9.5
+        "anti_hype": 9.5,
+        "blr_swe_accessible": 2.2
       },
       "tags": [
         "Climate",
@@ -2916,7 +2983,7 @@
         "US DOE"
       ],
       "is_benchmark": false,
-      "avg_all": 8.46
+      "avg_all": 7.98
     },
     {
       "id": "oceanwell",
@@ -2954,7 +3021,8 @@
         "scalability": 8.6,
         "capital_efficiency": 7.6,
         "gtm_advantage": 8.3,
-        "anti_hype": 9.8
+        "anti_hype": 9.8,
+        "blr_swe_accessible": 2.5
       },
       "tags": [
         "Water Tech",
@@ -2963,7 +3031,7 @@
         "Kubota"
       ],
       "is_benchmark": false,
-      "avg_all": 9.0
+      "avg_all": 8.5
     },
     {
       "id": "oneka-technologies",
@@ -3000,7 +3068,8 @@
         "scalability": 8.2,
         "capital_efficiency": 7.4,
         "gtm_advantage": 7.9,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.6
       },
       "tags": [
         "Canada",
@@ -3009,7 +3078,7 @@
         "Offshore"
       ],
       "is_benchmark": false,
-      "avg_all": 8.78
+      "avg_all": 8.31
     },
     {
       "id": "aquafortus",
@@ -3046,7 +3115,8 @@
         "scalability": 8.5,
         "capital_efficiency": 7.5,
         "gtm_advantage": 8.2,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 2.8
       },
       "tags": [
         "New Zealand",
@@ -3055,7 +3125,7 @@
         "Lithium"
       ],
       "is_benchmark": false,
-      "avg_all": 8.82
+      "avg_all": 8.35
     },
     {
       "id": "halter",
@@ -3095,7 +3165,8 @@
         "scalability": 9.0,
         "capital_efficiency": 7.0,
         "gtm_advantage": 9.0,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 5.6
       },
       "tags": [
         "New Zealand",
@@ -3104,7 +3175,7 @@
         "Virtual Fencing"
       ],
       "is_benchmark": false,
-      "avg_all": 8.74
+      "avg_all": 8.5
     },
     {
       "id": "sandboxaq",
@@ -3144,7 +3215,8 @@
         "scalability": 9.2,
         "capital_efficiency": 5.2,
         "gtm_advantage": 9.0,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 6.7
       },
       "tags": [
         "PQC",
@@ -3153,7 +3225,7 @@
         "Quantum"
       ],
       "is_benchmark": false,
-      "avg_all": 8.79
+      "avg_all": 8.63
     },
     {
       "id": "pqshield",
@@ -3192,7 +3264,8 @@
         "scalability": 9.5,
         "capital_efficiency": 7.6,
         "gtm_advantage": 8.8,
-        "anti_hype": 9.7
+        "anti_hype": 9.7,
+        "blr_swe_accessible": 6.4
       },
       "tags": [
         "UK",
@@ -3201,7 +3274,7 @@
         "Cybersecurity"
       ],
       "is_benchmark": false,
-      "avg_all": 9.09
+      "avg_all": 8.88
     },
     {
       "id": "qnu-labs",
@@ -3239,7 +3312,8 @@
         "scalability": 8.4,
         "capital_efficiency": 7.8,
         "gtm_advantage": 8.5,
-        "anti_hype": 9.6
+        "anti_hype": 9.6,
+        "blr_swe_accessible": 6.2
       },
       "tags": [
         "India",
@@ -3248,7 +3322,7 @@
         "Defense"
       ],
       "is_benchmark": false,
-      "avg_all": 8.78
+      "avg_all": 8.58
     },
     {
       "id": "project-eleven",
@@ -3285,7 +3359,8 @@
         "scalability": 9.4,
         "capital_efficiency": 8.1,
         "gtm_advantage": 7.7,
-        "anti_hype": 9.3
+        "anti_hype": 9.3,
+        "blr_swe_accessible": 8.9
       },
       "tags": [
         "PQC",
@@ -3294,7 +3369,7 @@
         "Series A"
       ],
       "is_benchmark": false,
-      "avg_all": 8.81
+      "avg_all": 8.82
     },
     {
       "id": "pally",
@@ -3331,7 +3406,8 @@
         "scalability": 8.4,
         "capital_efficiency": 8.2,
         "gtm_advantage": 5.4,
-        "anti_hype": 2.8
+        "anti_hype": 2.8,
+        "blr_swe_accessible": 9.5
       },
       "tags": [
         "Benchmark",
@@ -3340,7 +3416,7 @@
         "YC S25"
       ],
       "is_benchmark": true,
-      "avg_all": 4.77
+      "avg_all": 5.13
     },
     {
       "id": "reacher",
@@ -3377,7 +3453,8 @@
         "scalability": 8.2,
         "capital_efficiency": 8.4,
         "gtm_advantage": 5.8,
-        "anti_hype": 3.1
+        "anti_hype": 3.1,
+        "blr_swe_accessible": 9.4
       },
       "tags": [
         "Benchmark",
@@ -3386,7 +3463,7 @@
         "YC S25"
       ],
       "is_benchmark": true,
-      "avg_all": 4.92
+      "avg_all": 5.26
     },
     {
       "id": "idler",
@@ -3423,7 +3500,8 @@
         "scalability": 8.5,
         "capital_efficiency": 8.0,
         "gtm_advantage": 4.9,
-        "anti_hype": 2.4
+        "anti_hype": 2.4,
+        "blr_swe_accessible": 9.5
       },
       "tags": [
         "Benchmark",
@@ -3432,7 +3510,7 @@
         "YC S25"
       ],
       "is_benchmark": true,
-      "avg_all": 4.82
+      "avg_all": 5.18
     },
     {
       "id": "cleon",
@@ -3469,7 +3547,8 @@
         "scalability": 8.1,
         "capital_efficiency": 8.3,
         "gtm_advantage": 5.6,
-        "anti_hype": 3.8
+        "anti_hype": 3.8,
+        "blr_swe_accessible": 9.3
       },
       "tags": [
         "Benchmark",
@@ -3478,7 +3557,7 @@
         "YC S25"
       ],
       "is_benchmark": true,
-      "avg_all": 5.42
+      "avg_all": 5.72
     },
     {
       "id": "third-chair",
@@ -3515,7 +3594,8 @@
         "scalability": 8.5,
         "capital_efficiency": 8.0,
         "gtm_advantage": 5.9,
-        "anti_hype": 4.1
+        "anti_hype": 4.1,
+        "blr_swe_accessible": 8.6
       },
       "tags": [
         "Benchmark",
@@ -3524,7 +3604,7 @@
         "YC S25"
       ],
       "is_benchmark": true,
-      "avg_all": 5.67
+      "avg_all": 5.89
     }
   ]
 }

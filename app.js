@@ -2,6 +2,8 @@
   const STORAGE_KEY = "venturescout_state_v1";
 
   const PRESETS = {
+    "blr-swe-only": ["blr_swe_accessible"],
+    "blr-swe-build": ["blr_swe_accessible", "innovativeness", "empty_market", "low_competition", "anti_hype"],
     "blue-ocean": ["innovativeness", "empty_market", "low_competition", "anti_hype"],
     upside: ["innovativeness", "empty_market", "return_potential", "moat_depth", "timing_tailwind"],
     "real-pain": ["pain_point", "low_competition", "gtm_advantage", "anti_hype"],
@@ -180,6 +182,12 @@
     $("filterDot").classList.toggle("hidden", !hasFilter);
 
     // Active param chips strip
+    const quickBtn = $("quickBlrSweBtn");
+    if (quickBtn) {
+      const onlyBlr = state.selectedParams.length === 1 && state.selectedParams[0] === "blr_swe_accessible";
+      quickBtn.style.background = onlyBlr ? "#9333ea" : "rgba(168,85,247,0.14)";
+      quickBtn.style.color = onlyBlr ? "#ffffff" : "#9333ea";
+    }
     const strip = $("activeParamStrip");
     strip.innerHTML = state.selectedParams
       .map((k) => {
@@ -756,7 +764,7 @@
 
       <div>
         <div class="flex items-center justify-between mb-2">
-          <div class="text-xs font-bold uppercase tracking-wider muted">All 12 Parameters</div>
+          <div class="text-xs font-bold uppercase tracking-wider muted">All ${db.parameters.length} Parameters</div>
           <div class="text-[11px] muted">Avg all: <b>${comp.avg_all.toFixed(2)}</b> · ● = active</div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">${allBars}</div>
@@ -889,6 +897,22 @@
     document.querySelectorAll("[data-close]").forEach((el) => {
       el.addEventListener("click", () => closeSheet(el.dataset.close));
     });
+
+    const quickBlrBtn = $("quickBlrSweBtn");
+    if (quickBlrBtn) {
+      quickBlrBtn.addEventListener("click", () => {
+        const onlyBlr = state.selectedParams.length === 1 && state.selectedParams[0] === "blr_swe_accessible";
+        if (onlyBlr) {
+          state.selectedParams = db.parameters.filter((p) => p.default_checked).map((p) => p.key);
+          showToast("Restored default parameters", "#4f46e5");
+        } else {
+          state.selectedParams = ["blr_swe_accessible"];
+          showToast("Scoring strictly by BLR SWE Accessible", "#9333ea");
+        }
+        saveState();
+        renderAll();
+      });
+    }
 
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {

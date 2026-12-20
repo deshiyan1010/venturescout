@@ -434,19 +434,58 @@
   function attachSwipe(card, compId) {
     let startX = 0;
     let startY = 0;
+    let startTime = 0;
     let dx = 0;
     let dy = 0;
     let dragging = false;
     let isHorizontal = null;
+    let activePointerId = null;
 
     const saveStamp = card.querySelector(".stamp-save");
     const passStamp = card.querySelector(".stamp-pass");
 
-    const onStart = (e) => {
-      if (e.target.closest("button, a")) return;
-      const pt = e.touches ? e.touches[0] : e;
-      startX = pt.clientX;
-      startY = pt.clientY;
+    const getThreshold = () => Math.max(55, Math.min(80, card.offsetWidth * 0.2));
+
+    const updateVisuals = () => {
+      const rot = Math.max(-18, Math.min(18, dx * 0.055));
+      card.style.transform = `translate3d(${dx}px, ${dy * 0.14}px, 0) rotate(${rot}deg)`;
+      const progress = Math.min(1, Math.abs(dx) / Math.max(55, getThreshold()));
+      saveStamp.style.opacity = dx > 10 ? String(progress) : "0";
+      passStamp.style.opacity = dx < -10 ? String(progress) : "0";
+    };
+
+    const resetCard = () => {
+      card.style.transform = "";
+      saveStamp.style.opacity = "0";
+      passStamp.style.opacity = "0";
+    };
+
+    const finishDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      card.classList.remove("dragging");
+
+      const elapsed = Math.max(1, performance.now() - startTime);
+      const velocity = Math.abs(dx) / elapsed; // px/ms
+      const threshold = getThreshold();
+      const shouldCommit =
+        isHorizontal && (Math.abs(dx) >= threshold || (Math.abs(dx) >= 32 && velocity >= 0.32));
+
+      if (shouldCommit) {
+        animateSwipeOut(card, compId, dx > 0 ? "save" : "pass");
+      } else {
+        resetCard();
+      }
+      activePointerId = null;
+    };
+
+    // --- Touch events (mobile Safari/Chrome: passive: false prevents browser stealing horizontal drag) ---
+    const onTouchStart = (e) => {
+      if (e.touches.length !== 1 || e.target.closest("button, a")) return;
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      startTime = performance.now();
       dx = 0;
       dy = 0;
       dragging = true;
@@ -454,51 +493,83 @@
       card.classList.add("dragging");
     };
 
-    const onMove = (e) => {
-      if (!dragging) return;
-      const pt = e.touches ? e.touches[0] : e;
-      dx = pt.clientX - startX;
-      dy = pt.clientY - startY;
+    const onTouchMove = (e) => {
+      if (!dragging || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      dx = t.clientX - startX;
+      dy = t.clientY - startY;
 
-      if (isHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-        isHorizontal = Math.abs(dx) > Math.abs(dy) * 0.9;
+      if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.85;
       }
       if (!isHorizontal) return;
 
       if (e.cancelable) e.preventDefault();
-      const rot = Math.max(-18, Math.min(18, dx * 0.045));
-      card.style.transform = `translate3d(${dx}px, ${dy * 0.18}px, 0) rotate(${rot}deg)`;
-
-      const progress = Math.min(1, Math.abs(dx) / 110);
-      saveStamp.style.opacity = dx > 12 ? String(progress) : "0";
-      passStamp.style.opacity = dx < -12 ? String(progress) : "0";
+      updateVisuals();
     };
 
-    const onEnd = () => {
-      if (!dragging) return;
-      dragging = false;
-      card.classList.remove("dragging");
+    const onTouchEnd = () => finishDrag();
 
-      if (isHorizontal && Math.abs(dx) > 95) {
-        const dir = dx > 0 ? "save" : "pass";
-        animateSwipeOut(card, compId, dir);
-      } else {
-        card.style.transform = "";
-        saveStamp.style.opacity = "0";
-        passStamp.style.opacity = "0";
+    // --- Mouse pointer events (desktop trackpad/mouse) ---
+    const onPointerDown = (e) => {
+      if (e.pointerType === "touch") return; // handled by touch events above
+      if (e.button !== 0 || e.target.closest("button, a")) return;
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = performance.now();
+      dx = 0;
+      dy = 0;
+      dragging = true;
+      isHorizontal = null;
+      card.classList.add("dragging");
+      try {
+        card.setPointerCapture(e.pointerId);
+      } catch {}
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragging || e.pointerType === "touch") return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      dx = e.clientX - startX;
+      dy = e.clientY - startY;
+
+      if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.85;
       }
+      if (!isHorizontal) return;
+      e.preventDefault();
+      updateVisuals();
     };
 
-    card.addEventListener("pointerdown", onStart);
-    window.addEventListener("pointermove", onMove, { passive: false });
-    window.addEventListener("pointerup", onEnd);
-    window.addEventListener("pointercancel", onEnd);
+    const onPointerUp = (e) => {
+      if (e.pointerType === "touch") return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      try {
+        card.releasePointerCapture(e.pointerId);
+      } catch {}
+      finishDrag();
+    };
 
-    // Cleanup on removal handled via observer-safe guard
+    card.addEventListener("touchstart", onTouchStart, { passive: true });
+    card.addEventListener("touchmove", onTouchMove, { passive: false });
+    card.addEventListener("touchend", onTouchEnd, { passive: true });
+    card.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+    card.addEventListener("pointerdown", onPointerDown);
+    card.addEventListener("pointermove", onPointerMove);
+    card.addEventListener("pointerup", onPointerUp);
+    card.addEventListener("pointercancel", onPointerUp);
+
     card._cleanup = () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onEnd);
-      window.removeEventListener("pointercancel", onEnd);
+      card.removeEventListener("touchstart", onTouchStart);
+      card.removeEventListener("touchmove", onTouchMove);
+      card.removeEventListener("touchend", onTouchEnd);
+      card.removeEventListener("touchcancel", onTouchEnd);
+      card.removeEventListener("pointerdown", onPointerDown);
+      card.removeEventListener("pointermove", onPointerMove);
+      card.removeEventListener("pointerup", onPointerUp);
+      card.removeEventListener("pointercancel", onPointerUp);
     };
   }
 

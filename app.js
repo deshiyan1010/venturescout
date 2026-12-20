@@ -1118,7 +1118,7 @@
   async function init() {
     applyTheme();
     try {
-      const res = await fetch("data/startups_db.json", { cache: "no-store" });
+      const res = await fetch("data/startups_db.json?v=4", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       db = await res.json();
       paramMap = Object.fromEntries(db.parameters.map((p) => [p.key, p]));

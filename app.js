@@ -313,7 +313,7 @@
     return `
       <div class="stamp stamp-save">SAVE</div>
       <div class="stamp stamp-pass">PASS</div>
-      <div class="h-full flex flex-col p-4 sm:p-5 overflow-y-auto no-scrollbar">
+      <div class="card-scroller h-full flex flex-col p-4 sm:p-5 overflow-y-auto no-scrollbar">
         <!-- Top badges -->
         <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-1.5 flex-wrap min-w-0">
@@ -434,6 +434,7 @@
   function attachSwipe(card, compId) {
     let startX = 0;
     let startY = 0;
+    let startScrollTop = 0;
     let startTime = 0;
     let dx = 0;
     let dy = 0;
@@ -443,15 +444,16 @@
 
     const saveStamp = card.querySelector(".stamp-save");
     const passStamp = card.querySelector(".stamp-pass");
+    const scroller = card.querySelector(".card-scroller");
 
-    const getThreshold = () => Math.max(55, Math.min(80, card.offsetWidth * 0.2));
+    const getThreshold = () => Math.max(52, Math.min(80, card.offsetWidth * 0.2));
 
     const updateVisuals = () => {
       const rot = Math.max(-18, Math.min(18, dx * 0.055));
       card.style.transform = `translate3d(${dx}px, ${dy * 0.14}px, 0) rotate(${rot}deg)`;
-      const progress = Math.min(1, Math.abs(dx) / Math.max(55, getThreshold()));
-      saveStamp.style.opacity = dx > 10 ? String(progress) : "0";
-      passStamp.style.opacity = dx < -10 ? String(progress) : "0";
+      const progress = Math.min(1, Math.abs(dx) / Math.max(52, getThreshold()));
+      saveStamp.style.opacity = dx > 8 ? String(progress) : "0";
+      passStamp.style.opacity = dx < -8 ? String(progress) : "0";
     };
 
     const resetCard = () => {
@@ -469,7 +471,7 @@
       const velocity = Math.abs(dx) / elapsed; // px/ms
       const threshold = getThreshold();
       const shouldCommit =
-        isHorizontal && (Math.abs(dx) >= threshold || (Math.abs(dx) >= 32 && velocity >= 0.32));
+        isHorizontal && (Math.abs(dx) >= threshold || (Math.abs(dx) >= 28 && velocity >= 0.28));
 
       if (shouldCommit) {
         animateSwipeOut(card, compId, dx > 0 ? "save" : "pass");
@@ -479,12 +481,13 @@
       activePointerId = null;
     };
 
-    // --- Touch events (mobile Safari/Chrome: passive: false prevents browser stealing horizontal drag) ---
+    // --- Touch events (touch-action: none prevents browser touchcancel on iOS/Android!) ---
     const onTouchStart = (e) => {
       if (e.touches.length !== 1 || e.target.closest("button, a")) return;
       const t = e.touches[0];
       startX = t.clientX;
       startY = t.clientY;
+      startScrollTop = scroller ? scroller.scrollTop : 0;
       startTime = performance.now();
       dx = 0;
       dy = 0;
@@ -499,24 +502,31 @@
       dx = t.clientX - startX;
       dy = t.clientY - startY;
 
-      if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.85;
+      if (isHorizontal === null && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.7;
       }
-      if (!isHorizontal) return;
 
       if (e.cancelable) e.preventDefault();
-      updateVisuals();
+
+      if (isHorizontal === false) {
+        if (scroller) scroller.scrollTop = startScrollTop - dy;
+        return;
+      }
+      if (isHorizontal === true) {
+        updateVisuals();
+      }
     };
 
     const onTouchEnd = () => finishDrag();
 
     // --- Mouse pointer events (desktop trackpad/mouse) ---
     const onPointerDown = (e) => {
-      if (e.pointerType === "touch") return; // handled by touch events above
+      if (e.pointerType === "touch") return;
       if (e.button !== 0 || e.target.closest("button, a")) return;
       activePointerId = e.pointerId;
       startX = e.clientX;
       startY = e.clientY;
+      startScrollTop = scroller ? scroller.scrollTop : 0;
       startTime = performance.now();
       dx = 0;
       dy = 0;
@@ -534,12 +544,17 @@
       dx = e.clientX - startX;
       dy = e.clientY - startY;
 
-      if (isHorizontal === null && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
-        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.85;
+      if (isHorizontal === null && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+        isHorizontal = Math.abs(dx) >= Math.abs(dy) * 0.7;
       }
-      if (!isHorizontal) return;
-      e.preventDefault();
-      updateVisuals();
+      if (isHorizontal === false) {
+        if (scroller) scroller.scrollTop = startScrollTop - dy;
+        return;
+      }
+      if (isHorizontal === true) {
+        e.preventDefault();
+        updateVisuals();
+      }
     };
 
     const onPointerUp = (e) => {

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>VentureScout — 2026 Startup Intelligence</title>
+    <link rel="icon" type="image/png" href="V.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg: #f4f4f1;
+        --grid: #e3e3dd;
+        --surface: #ffffff;
+        --surface-2: #f7f7f4;
+        --border: #e4e4de;
+        --text: #111827;
+        --text-muted: #5b6472;
+        --accent: #4f46e5;
+        --accent-soft: #eef2ff;
+        --accent-text: #3730a3;
+        --save: #10b981;
+        --pass: #ef4444;
+        --shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      }
+
+      .dark {
+        --bg: #0b1020;
+        --grid: #172038;
+        --surface: #121a2e;
+        --surface-2: #18233d;
+        --border: #253252;
+        --text: #f3f6fc;
+        --text-muted: #9aa7bd;
+        --accent: #818cf8;
+        --accent-soft: rgba(99, 102, 241, 0.18);
+        --accent-text: #c7d2fe;
+        --shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        overscroll-behavior: none;
+      }
+
+      .font-display {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+      }
+
+      .grid-bg {
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(0deg, transparent 24%, var(--grid) 25%, var(--grid) 26%, transparent 27%, transparent 74%, var(--grid) 75%, var(--grid) 76%, transparent 77%, transparent),
+          linear-gradient(90deg, transparent 24%, var(--grid) 25%, var(--grid) 26%, transparent 27%, transparent 74%, var(--grid) 75%, var(--grid) 76%, transparent 77%, transparent);
+        background-size: 52px 52px;
+      }
+
+      .surface {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .surface-2 {
+        background-color: var(--surface-2);
+        border: 1px solid var(--border);
+      }
+
+      .muted {
+        color: var(--text-muted);
+      }
+
+      .card-shadow {
+        box-shadow: var(--shadow);
+      }
+
+      .swipe-card {
+        position: absolute;
+        inset: 0;
+        touch-action: pan-y;
+        user-select: none;
+        will-change: transform, opacity;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      }
+
+      .swipe-card.dragging {
+        transition: none !important;
+        cursor: grabbing;
+      }
+
+      .swipe-card.behind {
+        transform: translateY(14px) scale(0.955);
+        opacity: 0.72;
+        pointer-events: none;
+      }
+
+      .swipe-card.behind-2 {
+        transform: translateY(26px) scale(0.91);
+        opacity: 0.42;
+        pointer-events: none;
+      }
+
+      .stamp {
+        position: absolute;
+        top: 22px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border: 2.5px solid currentColor;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .dark .stamp {
+        background: rgba(18, 26, 46, 0.92);
+      }
+
+      .stamp-save {
+        left: 18px;
+        color: var(--save);
+        transform: rotate(-10deg);
+      }
+
+      .stamp-pass {
+        right: 18px;
+        color: var(--pass);
+        transform: rotate(10deg);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .sheet-backdrop {
+        background: rgba(10, 15, 28, 0.48);
+        backdrop-filter: blur(4px);
+      }
+
+      .sheet-panel {
+        transform: translateY(100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .sheet-open .sheet-panel {
+        transform: translateY(0);
+      }
+
+      @media (min-width: 768px) {
+        .sheet-panel {
+          max-width: 560px;
+          margin: 0 auto;
+          border-radius: 24px 24px 0 0;
+        }
+      }
+
+      .score-bar-track {
+        background: var(--border);
+        height: 6px;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .score-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .tab-btn.active {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .preset-chip {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        transition: all 0.15s ease;
+      }
+
+      .preset-chip:hover,
+      .preset-chip.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .toast {
+        position: fixed;
+        top: 68px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.22s ease;
+        z-index: 90;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    </style>
+  </head>
+  <body class="grid-bg flex flex-col min-h-screen overflow-hidden">
+    <!-- Top Header -->
+    <header class="shrink-0 z-30 px-3 pt-2.5 pb-2 max-w-[960px] w-full mx-auto">
+      <div class="surface rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-display font-bold flex items-center justify-center text-sm shrink-0">
+            VS
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display font-bold text-[15px] leading-tight truncate">VentureScout</h1>
+            <p id="headerSubtitle" class="text-[11px] muted leading-tight truncate">72 startups · 6 params</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="openParamsBtn"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95"
+            style="background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent);"
+            title="Choose scoring parameters"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14M18 10v4m2-2h-4" />
+            </svg>
+            <span>Params</span>
+            <span id="paramCountBadge" class="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px]">6</span>
+          </button>
+
+          <button
+            id="openFiltersBtn"
+            class="surface-2 p-1.5 rounded-xl transition active:scale-95 relative"
+            title="Filters & Search"
+            aria-label="Filters"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
+            </svg>
+            <span id="filterDot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-indigo-500"></span>
+          </button>
+
+          <button
+            id="themeToggleBtn"
+            class="surface-2 p-1.5 rounded-xl transition active:scale-95"
+            title="Toggle light/dark mode"
+            aria-label="Toggle theme"
+          >
+            <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Switcher + Quick Active Parameter Strip -->
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <div class="surface p-1 rounded-xl flex items-center gap-1 shrink-0">
+          <button data-view="deck" class="tab-btn active px-2.5 py-1 rounded-lg text-xs font-semibold transition">Swipe</button>
+          <button data-view="list" class="tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition muted">Top List</button>
+          <button data-view="saved" class="tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition muted">
+            Saved <span id="savedCountPill" class="ml-0.5 text-[10px] opacity-80">0</span>
+          </button>
+        </div>
+        <div id="activeParamStrip" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 text-[10px] font-semibold"></div>
+      </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="flex-1 min-h-0 max-w-[960px] w-full mx-auto px-3 pb-3 flex flex-col relative">
+      <!-- SWIPE DECK VIEW -->
+      <section id="viewDeck" class="flex-1 min-h-0 flex flex-col items-center justify-between">
+        <!-- Progress bar -->
+        <div class="w-full max-w-[460px] flex items-center gap-2 mb-2 px-1">
+          <span id="deckProgressText" class="text-[11px] font-medium muted whitespace-nowrap">1 / 72</span>
+          <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background: var(--border);">
+            <div id="deckProgressBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="deckScoreMode" class="text-[10px] font-semibold muted whitespace-nowrap">Sorted High → Low</span>
+        </div>
+
+        <!-- Card Stack Container -->
+        <div id="deckContainer" class="relative w-full max-w-[460px] flex-1 min-h-[380px] max-h-[620px]"></div>
+
+        <!-- Empty Deck State -->
+        <div id="deckEmpty" class="hidden w-full max-w-[460px] flex-1 surface rounded-3xl p-8 flex flex-col items-center justify-center text-center gap-3 card-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="font-display font-bold text-xl">You're all caught up!</h2>
+          <p class="text-sm muted max-w-[280px]">Switch to Top List or Saved, relax your filters, or reset your swipes to browse again.</p>
+          <div class="flex gap-2 mt-2">
+            <button id="emptyToSavedBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">View Saved</button>
+            <button id="emptyResetBtn" class="px-4 py-2 rounded-xl surface-2 text-xs font-semibold">Reset Swipes</button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Dock -->
+        <div id="deckActions" class="shrink-0 w-full max-w-[360px] mt-3 pt-1 pb-1 flex items-center justify-center gap-4">
+          <button
+            id="btnPass"
+            class="w-14 h-14 rounded-full surface card-shadow flex items-center justify-center text-rose-500 hover:scale-105 active:scale-95 transition"
+            aria-label="Pass"
+            title="Pass (Left arrow)"
+          >
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <button
+            id="btnUndo"
+            class="w-11 h-11 rounded-full surface shadow-md flex items-center justify-center muted hover:scale-105 active:scale-95 transition"
+            aria-label="Undo"
+            title="Undo last swipe (Z)"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+            </svg>
+          </button>
+
+          <button
+            id="btnInfo"
+            class="w-11 h-11 rounded-full surface shadow-md flex items-center justify-center text-indigo-500 hover:scale-105 active:scale-95 transition"
+            aria-label="Details"
+            title="Deep Dive (Up arrow)"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+
+          <button
+            id="btnSave"
+            class="w-14 h-14 rounded-full surface card-shadow flex items-center justify-center text-emerald-500 hover:scale-105 active:scale-95 transition"
+            aria-label="Save for later"
+            title="Save for later (Right arrow)"
+          >
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TOP LIST / LEADERBOARD VIEW -->
+      <section id="viewList" class="hidden flex-1 min-h-0 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-2 px-1">
+          <p id="listCountText" class="text-xs font-medium muted">Showing 72 ranked startups</p>
+          <p class="text-[11px] muted">Tap any row for full analysis</p>
+        </div>
+        <div id="listContainer" class="flex-1 overflow-y-auto space-y-2.5 pb-6 pr-0.5"></div>
+      </section>
+
+      <!-- SAVED & PASSED VIEW -->
+      <section id="viewSaved" class="hidden flex-1 min-h-0 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-2 px-1 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <button id="savedSubTab" class="preset-chip active px-2.5 py-1 rounded-lg text-xs font-semibold">Saved</button>
+            <button id="passedSubTab" class="preset-chip px-2.5 py-1 rounded-lg text-xs font-semibold">Passed</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="exportJsonBtn" class="surface-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold">Export JSON</button>
+            <button id="exportCsvBtn" class="surface-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold">Export CSV</button>
+          </div>
+        </div>
+        <div id="savedContainer" class="flex-1 overflow-y-auto space-y-2.5 pb-6 pr-0.5"></div>
+      </section>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast px-4 py-2 rounded-full text-xs font-bold text-white shadow-lg"></div>
+
+    <!-- PARAMETER CHECKBOX BOTTOM SHEET -->
+    <div id="paramsSheet" class="fixed inset-0 z-50 hidden">
+      <div class="sheet-backdrop absolute inset-0" data-close="paramsSheet"></div>
+      <div class="sheet-panel absolute bottom-0 left-0 right-0 surface rounded-t-3xl max-h-[88vh] flex flex-col shadow-2xl">
+        <div class="shrink-0 px-5 pt-3 pb-3 border-b" style="border-color: var(--border);">
+          <div class="w-10 h-1 rounded-full mx-auto mb-3" style="background: var(--border);"></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-lg">Scoring Parameters</h2>
+              <p class="text-xs muted">Check parameters to combine into a live rating & re-rank everything.</p>
+            </div>
+            <button data-close="paramsSheet" class="surface-2 p-2 rounded-xl text-xs font-semibold">Done</button>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button data-preset="blue-ocean" class="preset-chip px-2.5 py-1 rounded-full text-[11px] font-semibold">Blue Ocean</button>
+            <button data-preset="upside" class="preset-chip px-2.5 py-1 rounded-full text-[11px] font-semibold">100x Upside</button>
+            <button data-preset="real-pain" class="preset-chip px-2.5 py-1 rounded-full text-[11px] font-semibold">Real Pain</button>
+            <button data-preset="deeptech" class="preset-chip px-2.5 py-1 rounded-full text-[11px] font-semibold">Deep Tech Moat</button>
+            <button data-preset="all" class="preset-chip px-2.5 py-1 rounded-full text-[11px] font-semibold">All 12</button>
+          </div>
+        </div>
+        <div id="paramsChecklist" class="flex-1 overflow-y-auto px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+
+    <!-- FILTERS BOTTOM SHEET -->
+    <div id="filtersSheet" class="fixed inset-0 z-50 hidden">
+      <div class="sheet-backdrop absolute inset-0" data-close="filtersSheet"></div>
+      <div class="sheet-panel absolute bottom-0 left-0 right-0 surface rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl">
+        <div class="shrink-0 px-5 pt-3 pb-3 border-b flex items-center justify-between" style="border-color: var(--border);">
+          <div>
+            <h2 class="font-display font-bold text-lg">Filters & Search</h2>
+            <p class="text-xs muted">Narrow the deck or leaderboard.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="clearFiltersBtn" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-semibold">Clear</button>
+            <button data-close="filtersSheet" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Apply</button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider muted block mb-1.5">Search</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Name, sector, investor, tech (e.g. photonics, India, YC)"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm surface-2 outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider muted block mb-1.5">Funding Status</label>
+            <div id="statusFilterGroup" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider muted block mb-1.5">Sector</label>
+            <div id="sectorFilterGroup" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider muted block mb-1.5">Region</label>
+            <div id="regionFilterGroup" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border);">
+            <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+              <input id="hideBenchmarksToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>Hide crowded AI+CRM benchmarks</span>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+              <input id="hideSwipedToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" checked />
+              <span>Hide already-swiped cards in Swipe deck</span>
+            </label>
+            <button id="resetSwipesBtn" class="text-xs font-semibold text-rose-500 underline">Reset swipes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANY DETAIL BOTTOM SHEET -->
+    <div id="detailSheet" class="fixed inset-0 z-50 hidden">
+      <div class="sheet-backdrop absolute inset-0" data-close="detailSheet"></div>
+      <div class="sheet-panel absolute bottom-0 left-0 right-0 surface rounded-t-3xl max-h-[92vh] flex flex-col shadow-2xl">
+        <div class="shrink-0 px-5 pt-3 pb-2 border-b flex items-center justify-between" style="border-color: var(--border);">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="detailScoreBadge" class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm shrink-0">9.4</span>
+            <h2 id="detailName" class="font-display font-bold text-lg truncate">Company</h2>
+          </div>
+          <button data-close="detailSheet" class="surface-2 px-3 py-1.5 rounded-xl text-xs font-semibold">Close</button>
+        </div>
+        <div id="detailBody" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
+        <div class="shrink-0 px-5 py-3 border-t flex items-center gap-2" style="border-color: var(--border);">
+          <button id="detailPassBtn" class="flex-1 py-2.5 rounded-xl surface-2 text-rose-500 font-bold text-sm active:scale-95 transition">Pass</button>
+          <button id="detailSaveBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm active:scale-95 transition">Save for Later</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
